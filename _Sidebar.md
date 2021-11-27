@@ -1,0 +1,13 @@
+Welcome to the `EasyRepository.EFCore` wiki!
+
+
+Topics:
+- Getting Started
+	- [Installation](Installation)
+
+- Implementations
+	- [Entities](Entities)
+	- [Insert Operations](Insert-Operations)
+	- [Update Operations](Update-Operations)
+	- [Delete Operations](Delete-Operations)
+	- [Select Operations](Select-Operations)
