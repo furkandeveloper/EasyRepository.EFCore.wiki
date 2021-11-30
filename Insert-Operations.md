@@ -37,7 +37,7 @@ public class MyClass
     {
         this.repository = repository;
     }
-    public async Task<Author> AddAuthorAsync()
+    public async Task<Car> AddAuthorAsync()
     {
         var car = new Car
         {
