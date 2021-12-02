@@ -20,6 +20,70 @@ This repo contains limited information about `AutoFilterer`. Visit the [Auto Fil
 ### Manual Filter (Classic Where Expression)
 
 ```csharp
+public class MyClass
+{
+    private readonly IRepository repository;
+    public MyClass(IRepository repository)
+    {
+        this.repository = repository;
+    }
+
+    public async Task<List<Author>> ClassicWhere()
+    {
+        var entity = await repository.GetMultipleAsync<Author>(false, whereExpression: a => a.IsDeleted == false);
+
+        // or
+
+        var entity2 = await repository.GetMultipleAsync<Author>(false, whereExpression: a => a.IsDeleted == false && a.Name.Contains("t"));
+
+        return entity
+    }
+}
+```
+
+### With AutoFilterer
+
+#### Step 1 : Must Be Create Filter Data Transfer Object
+
+```csharp
+[PossibleSortings("Name", "Surname", "CreationDate", "ModificationDate", "DeletionDate")]
+public class AuthorFilterDto : PaginationFilterBase
+{
+    public AuthorFilterDto()
+    {
+        this.Sort = "Name";
+        this.SortBy = AutoFilterer.Enums.Sorting.Descending;
+    }
+    [ToLowerContainsComparison]
+    public string Name { get; set; }
+    [ToLowerContainsComparison]
+    public string Surname { get; set; }
+    public Range<DateTime> CreationDate { get; set; }
+    public Range<DateTime> ModificationDate { get; set; }
+    public Range<DateTime> DeletionDate { get; set; }
+}
+```
+
+#### Step 2 : Specify the filter object in the GetMultiple endpoint.
+
+```csharp
+public class MyClass
+{
+    private readonly IRepository repository;
+    public MyClass(IRepository repository)
+    {
+        this.repository = repository;
+    }
+
+    public async Task<List<Author>> AutoFilterer(AuthorFilterDto dto)
+    {
+        var entities = await repository.GetMultipleAsync<Author, AuthorFilterDto>(asNoTracking: false, dto);
+
+        return entities;
+    }
+}
 
 ```
+
+### Step 3 : Sit back and sip your coffee ☕😇
 
