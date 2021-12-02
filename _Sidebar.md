@@ -11,3 +11,4 @@ Topics:
 	- [Update Operations](Update-Operations)
 	- [Delete Operations](Delete-Operations)
 	- [Select Operations](Select-Operations)
+	- [Filter Operations](Filter-Operations)
