@@ -12,3 +12,6 @@ Topics:
 	- [Delete Operations](Delete-Operations)
 	- [Select Operations](Select-Operations)
 	- [Filter Operations](Filter-Operations)
+	- [Any Operations](Any-Operations)
+	- [Count Operations](Count-Operations)
+	- [Get By Id Operations](GetById-Operations)
