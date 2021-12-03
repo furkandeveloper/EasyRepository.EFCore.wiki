@@ -87,3 +87,75 @@ public class MyClass
 
 ### Step 3 : Sit back and sip your coffee ☕😇
 
+#### AutoFilterer With Include Expression
+
+```csharp
+public class MyClass
+{
+    private readonly IRepository repository;
+    public MyClass(IRepository repository)
+    {
+        this.repository = repository;
+    }
+
+    public async Task<List<Author>> AutoFiltererWithInclude(AuthorFilterDto dto)
+    {
+        Func<IQueryable<Author>, IIncludableQueryable<Author, object>> include = a => a.Include(i => i.Books);
+        var entity = await repository.GetMultipleAsync<Author, AuthorFilterDto>(asNoTracking: false, dto, includeExpression: include);
+
+        return entity;
+    }
+}
+
+```
+
+### AutoFilterer With Select Expression
+
+```csharp
+public class MyClass
+{
+    private readonly IRepository repository;
+    public MyClass(IRepository repository)
+    {
+        this.repository = repository;
+    }
+
+    public async Task<List<object>> AutoFiltererWithSelect(AuthorFilterDto dto)
+    {
+        var entity = await repository.GetMultipleAsync<Author, AuthorFilterDto, object>(asNoTracking: false, dto, select => new
+        {
+            SelectName = select.Name,
+            SelectDate = select.CreationDate
+        });
+
+        return entity;
+    }
+}
+
+```
+
+#### AutoFilterer With Select And Include Expression
+
+```csharp
+public class MyClass
+{
+    private readonly IRepository repository;
+    public MyClass(IRepository repository)
+    {
+        this.repository = repository;
+    }
+
+    public async Task<List<object>> AutoFiltererWithIncludeAndSelect(AuthorFilterDto dto)
+    {
+         Func<IQueryable<Author>, IIncludableQueryable<Author, object>> include = a => a.Include(i => i.Books);
+         var entities = await repository.GetMultipleAsync<Author, AuthorFilterDto, object>(false, dto, select => new
+         {
+             SelectName = select.Name,
+             SelectDate = select.CreationDate
+         }, include);
+
+        return entity;
+    }
+}
+```
+
