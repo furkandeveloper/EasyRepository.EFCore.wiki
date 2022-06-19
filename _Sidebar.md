@@ -7,7 +7,7 @@ Topics:
 
 - Implementations
 	- [Entities](Entities)
-	- [Unit Of Work](Unit-O-Work)
+	- [Unit Of Work](Unit-Of-Work)
 	- [Insert Operations](Insert-Operations)
 	- [Update Operations](Update-Operations)
 	- [Delete Operations](Delete-Operations)
