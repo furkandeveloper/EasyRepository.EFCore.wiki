@@ -14,10 +14,10 @@ Additionally, the `SoftDelete` property is available for classes that inherit fr
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task HardDeleteAsync(Guid id)
     {
