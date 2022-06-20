@@ -15,7 +15,7 @@ public class MyClass
     private readonly IUnitOfWork _unitOfWork;
     public MyClass(IUnitOfWork unitOfWork)
     {
-        _unitOfWork = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task<Author> AddAuthorAsync()
     {
@@ -38,7 +38,7 @@ public class MyClass
     private readonly IUnitOfWork _unitOfWork;
     public MyClass(IUnitOfWork unitOfWork)
     {
-        _unitOfWork = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task<Car> AddCarAsync()
     {
@@ -63,7 +63,7 @@ public class MyClass
     private readonly IUnitOfWork _unitOfWork;
     public MyClass(IUnitOfWork unitOfWork)
     {
-        _unitOfWork = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task<Author> AddAuthorsAsync()
     {
@@ -87,7 +87,7 @@ public class MyClass
     private readonly IUnitOfWork _unitOfWork;
     public MyClass(IUnitOfWork unitOfWork)
     {
-        _unitOfWork = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task<Car> AddCarsAsync()
     {
