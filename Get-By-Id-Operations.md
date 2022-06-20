@@ -7,15 +7,15 @@ With `EasyRepository`, your `GetById` queries can be run. However, the id value 
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<Author> GetByIdAsync(Guid id)
     {
-         var entity = await repository.GetByIdAsync<Author>(asNoTracking:true, id);
+         var entity = await _unitOfWork.Repository.GetByIdAsync<Author>(asNoTracking:true, id);
          return entity;
     }
 }
@@ -27,15 +27,15 @@ public class MyClass
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<object> GetByIdWithSelectAsync(Guid id)
     {
-        return await repository.GetByIdAsync<Author,object>(true, id, projectExpression: select => new
+        return await _unitOfWork.Repository.GetByIdAsync<Author,object>(true, id, projectExpression: select => new
             {
                 SelectName = select.Name,
                 SelectDate = select.CreationDate
@@ -50,16 +50,16 @@ public class MyClass
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<object> GetByIdWithIncludeAsync(Guid id)
     {
         Func<IQueryable<Author>, IIncludableQueryable<Author, object>> include = a => a.Include(i => i.Books);
-        return await repository.GetByIdAsync<Author>(asNoTracking: true, id, includeExpression: include);
+        return await _unitOfWork.Repository.GetByIdAsync<Author>(asNoTracking: true, id, includeExpression: include);
     }
 }
 
@@ -70,16 +70,16 @@ public class MyClass
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<object> GetByIdWithIncludeAndSelectAsync(Guid id)
     {
         Func<IQueryable<Author>, IIncludableQueryable<Author, object>> include = a => a.Include(i => i.Books);
-        return await repository.GetByIdAsync<Author, object>(asNoTracking: true, id, projectExpression: select => new
+        return await _unitOfWork.Repository.GetByIdAsync<Author, object>(asNoTracking: true, id, projectExpression: select => new
             {
                 SelectName = select.Name,
                 SelectDate = select.CreationDate
