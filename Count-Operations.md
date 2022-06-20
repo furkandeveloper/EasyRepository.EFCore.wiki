@@ -7,15 +7,15 @@
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<int> CountAsync()
     {
-         return await repository.CountAsync<Author>();
+         return await _unitOfWork.Repository.CountAsync<Author>();
     }
 }
 
@@ -26,15 +26,15 @@ public class MyClass
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<int> CountWithClassicWhereAsync()
     {
-         return await repository.CountAsync<Author>(a=>a.Surname.Contains("t"));
+         return await _unitOfWork.Repository.CountAsync<Author>(a=>a.Surname.Contains("t"));
     }
 }
 
@@ -45,15 +45,15 @@ public class MyClass
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<int> CountWithAutoFiltererAsync(AuthorFilterDto dto)
     {
-         return await repository.CountAsync<Author, AuthorFilterDto>(dto);
+         return await _unitOfWork.Repository.CountAsync<Author, AuthorFilterDto>(dto);
     }
 }
 
