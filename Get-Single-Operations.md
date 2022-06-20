@@ -22,19 +22,19 @@ This repo contains limited information about `AutoFilterer`. Visit the [Auto Fil
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<Author> ClassicWhere()
     {
-        var entity = await repository.GetSingleAsync<Author>(false, whereExpression: a => a.IsDeleted == false);
+        var entity = await _unitOfWork.Repository.GetSingleAsync<Author>(false, whereExpression: a => a.IsDeleted == false);
 
         // or
 
-        var entity2 = await repository.GetSingleAsync<Author>(false, whereExpression: a => a.IsDeleted == false && a.Name.Contains("t"));
+        var entity2 = await _unitOfWork.Repository.GetSingleAsync<Author>(false, whereExpression: a => a.IsDeleted == false && a.Name.Contains("t"));
 
         return entity;
     }
@@ -69,15 +69,15 @@ public class AuthorFilterDto : PaginationFilterBase
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<Author> AutoFilterer(AuthorFilterDto dto)
     {
-        var entities = await repository.GetSingleAsync<Author, AuthorFilterDto>(asNoTracking: false, dto);
+        var entities = await _unitOfWork.Repository.GetSingleAsync<Author, AuthorFilterDto>(asNoTracking: false, dto);
 
         return entities;
     }
@@ -92,16 +92,16 @@ public class MyClass
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<Author> AutoFiltererWithInclude(AuthorFilterDto dto)
     {
         Func<IQueryable<Author>, IIncludableQueryable<Author, object>> include = a => a.Include(i => i.Books);
-        var entity = await repository.GetSingleAsync<Author, AuthorFilterDto>(asNoTracking: false, dto, includeExpression: include);
+        var entity = await _unitOfWork.Repository.GetSingleAsync<Author, AuthorFilterDto>(asNoTracking: false, dto, includeExpression: include);
 
         return entity;
     }
@@ -114,15 +114,15 @@ public class MyClass
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<object> AutoFiltererWithSelect(AuthorFilterDto dto)
     {
-        var entity = await repository.GetSingleAsync<Author, AuthorFilterDto, object>(asNoTracking: false, dto, select => new
+        var entity = await _unitOfWork.Repository.GetSingleAsync<Author, AuthorFilterDto, object>(asNoTracking: false, dto, select => new
         {
             SelectName = select.Name,
             SelectDate = select.CreationDate
@@ -139,16 +139,16 @@ public class MyClass
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<object> AutoFiltererWithIncludeAndSelect(AuthorFilterDto dto)
     {
          Func<IQueryable<Author>, IIncludableQueryable<Author, object>> include = a => a.Include(i => i.Books);
-         var entities = await repository.GetSingleAsync<Author, AuthorFilterDto, object>(false, dto, select => new
+         var entities = await _unitOfWork.Repository.GetSingleAsync<Author, AuthorFilterDto, object>(false, dto, select => new
          {
              SelectName = select.Name,
              SelectDate = select.CreationDate
