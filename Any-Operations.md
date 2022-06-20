@@ -5,15 +5,15 @@
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<bool> AnyAsync()
     {
-         return await repository.AnyAsync<Author>(a => a.Surname.Contains("t"));
+         return await _unitOfWork.Repository.AnyAsync<Author>(a => a.Surname.Contains("t"));
     }
 }
 ```
