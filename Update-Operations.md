@@ -15,7 +15,7 @@ public class MyClass
     private readonly IUnitOfWork _unitOfWork;
     public MyClass(IUnitOfWork unitOfWork)
     {
-        _unitOfWork = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task<Author> UpdateAuthorAsync(Guid id)
     {
@@ -37,7 +37,7 @@ public class MyClass
     private readonly IUnitOfWork _unitOfWork;
     public MyClass(IUnitOfWork unitOfWork)
     {
-        _unitOfWork = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task<Car> UpdateCarAsync(Guid id)
     {
@@ -60,7 +60,7 @@ public class MyClass
     private readonly IUnitOfWork _unitOfWork;
     public MyClass(IUnitOfWork unitOfWork)
     {
-        _unitOfWork = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task<List<Author>> UpdateAuthorAsync()
     {
@@ -81,7 +81,7 @@ public class MyClass
     private readonly IUnitOfWork _unitOfWork;
     public MyClass(IUnitOfWork unitOfWork)
     {
-        _unitOfWork = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task<List<Car>> UpdateCarAsync()
     {
@@ -102,7 +102,7 @@ public class MyClass
     private readonly IUnitOfWork _unitOfWork;
     public MyClass(IUnitOfWork unitOfWork)
     {
-        _unitOfWork = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task<Author> UpdateAuthorAsync(Guid id)
     {
@@ -124,7 +124,7 @@ public class MyClass
     private readonly IUnitOfWork _unitOfWork;
     public MyClass(IUnitOfWork unitOfWork)
     {
-        _unitOfWork = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task<Car> UpdateCarAsync(Guid id)
     {
