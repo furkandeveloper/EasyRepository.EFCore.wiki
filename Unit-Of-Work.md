@@ -15,6 +15,16 @@ The Unit of Work pattern aims to execute all transactions to be made with the da
 ## How?
 
 ```csharp
+// Firstly get IUnitOfWork interface from dependency container
+
+private readonly IUnitOfWork _unitOfWork;
+
+public MyClass(IUnitOfWork unitOfWork)
+{
+    _unitOfWork = unitOfWork;
+}
+
+
 var entity = await _unitOfWork.Repository.AddAsync<Author, Guid>(new Author
 {
     Name = dto.Name,
