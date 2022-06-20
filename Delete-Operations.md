@@ -23,6 +23,7 @@ public class MyClass
     {
         var entity = await repository.GetByIdAsync<Author>(asNoTracking: true, id);
         await repository.HardDeleteAsync<Author, Guid>(entity);
+        await _unitOfWork.Repository.CompleteAsync();
     }
 }
 ```
@@ -32,15 +33,16 @@ or
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task HardDeleteAsync(Guid id)
     {
         var entity = await repository.GetByIdAsync<Car>(asNoTracking: true, id);
         await repository.HardDeleteAsync<Car>(entity);
+        await _unitOfWork.Repository.CompleteAsync();
     }
 }
 ```
@@ -50,15 +52,16 @@ public class MyClass
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = unitOfWork;
     }
     public async Task SoftDeleteAsync(Guid id)
     {
         var entity = await repository.GetByIdAsync<Author>(true, id);
         await repository.SoftDeleteAsync<Author, Guid>(entity);
+        await _unitOfWork.Repository.CompleteAsync();
     }
 }
 ```
