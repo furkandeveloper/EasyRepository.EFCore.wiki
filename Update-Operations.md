@@ -12,17 +12,18 @@ ModificationDate field is automatically set in update operations in classes deri
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = repository;
     }
     public async Task<Author> UpdateAuthorAsync(Guid id)
     {
-        var entity = await repository.GetByIdAsync<Author>(asNoTracking: true, id);
+        var entity = await _unitOfWork.Repository.GetByIdAsync<Author>(asNoTracking: true, id);
         entity.Name = "Franz";
         entity.Surname = "Kafka";
-        var result = await repository.UpdateAsync<Author, Guid>(entity);
+        var result = await _unitOfWork.Repository.UpdateAsync<Author, Guid>(entity);
+        await _unitOfWork.Repository.CompleteAsync();
         return entity
     }
 }
@@ -33,17 +34,18 @@ or
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = repository;
     }
     public async Task<Car> UpdateCarAsync(Guid id)
     {
-        var entity = await repository.GetByIdAsync<Car>(asNoTracking: true, id);
+        var entity = await _unitOfWork.Repository.GetByIdAsync<Car>(asNoTracking: true, id);
         entity.Model = "Astra";
         entity.Brand = "Opel";
         var result = await repository.UpdateAsync(entity);
+        await _unitOfWork.Repository.CompleteAsync();
         return entity
     }
 }
@@ -55,16 +57,17 @@ public class MyClass
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = repository;
     }
     public async Task<List<Author>> UpdateAuthorAsync()
     {
-        var entities = await repository.GetMultiple<Author>(asNoTracking: true);
+        var entities = await _unitOfWork.Repository.GetMultiple<Author>(asNoTracking: true);
         entities.Foreach(a=>a.Surname= "Kafka");
-        var response = await repository.UpdateRangeAsync<Author,Guid>(entities);
+        var response = await _unitOfWork.Repository.UpdateRangeAsync<Author,Guid>(entities);
+        await _unitOfWork.Repository.CompleteAsync();
         return response;
     }
 }
@@ -75,16 +78,17 @@ or
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = repository;
     }
     public async Task<List<Car>> UpdateCarAsync()
     {
-        var entities = await repository.GetMultiple<Car>(asNoTracking: true);
+        var entities = await _unitOfWork.Repository.GetMultiple<Car>(asNoTracking: true);
         entities.Foreach(a=>a.Brand = "Mercedes");
-        var response = await repository.UpdateRangeAsync<Car>(entities);
+        var response = await _unitOfWork.Repository.UpdateRangeAsync<Car>(entities);
+        await _unitOfWork.Repository.CompleteAsync();
         return response;
     }
 }
@@ -95,17 +99,18 @@ public class MyClass
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = repository;
     }
     public async Task<Author> UpdateAuthorAsync(Guid id)
     {
-        var entity = await repository.GetByIdAsync<Author>(asNoTracking: true, id);
+        var entity = await _unitOfWork.Repository.GetByIdAsync<Author>(asNoTracking: true, id);
         entity.Name = "Franz";
         entity.Surname = "Kafka";
-        var result = await repository.ReplaceAsync<Author, Guid>(entity);
+        var result = await _unitOfWork.Repository.ReplaceAsync<Author, Guid>(entity);
+        await _unitOfWork.Repository.CompleteAsync();
         return entity
     }
 }
@@ -116,17 +121,18 @@ or
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = repository;
     }
     public async Task<Car> UpdateCarAsync(Guid id)
     {
-        var entity = await repository.GetByIdAsync<Car>(asNoTracking: true, id);
+        var entity = await _unitOfWork.Repository.GetByIdAsync<Car>(asNoTracking: true, id);
         entity.Model = "Astra";
         entity.Brand = "Opel";
-        var result = await repository.ReplaceAsync(entity);
+        var result = await _unitOfWork.Repository.ReplaceAsync(entity);
+        await _unitOfWork.Repository.CompleteAsync();
         return entity
     }
 }
