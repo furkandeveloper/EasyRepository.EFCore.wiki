@@ -12,19 +12,20 @@ CreationDate field is automatically set in insert operations in classes derived 
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = repository;
     }
     public async Task<Author> AddAuthorAsync()
     {
-        var entity = await repository.AddAsync<Author, Guid>(new Author
+        var entity = await _unitOfWork.Repository.AddAsync<Author, Guid>(new Author
         {
             Name = "John",
             Surname = "Doe"
         }, cancellationToken: default);
-        return entity
+        await _unitOfWork.Repository.CompleteAsync();
+        return entity;
     }
 }
 ```
@@ -34,10 +35,10 @@ or
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = repository;
     }
     public async Task<Car> AddCarAsync()
     {
@@ -47,6 +48,7 @@ public class MyClass
             Brand = "BMW"
         }
         var entity = await repositor.AddAsync(car);
+        await _unitOfWork.Repository.CompleteAsync();
         return entity
     }
 }
@@ -58,10 +60,10 @@ public class MyClass
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = repository;
     }
     public async Task<Author> AddAuthorsAsync()
     {
@@ -71,6 +73,7 @@ public class MyClass
            new Author {Name = "Franz", Surname = "Kafka"}
         }
         var entities = await repositor.AddRangeAsync<Author,Guid>(authors);
+        await _unitOfWork.Repository.CompleteAsync();
         return entities;
     }
 }
@@ -81,10 +84,10 @@ or
 ```csharp
 public class MyClass
 {
-    private readonly IRepository repository;
-    public MyClass(IRepository repository)
+    private readonly IUnitOfWork _unitOfWork;
+    public MyClass(IUnitOfWork unitOfWork)
     {
-        this.repository = repository;
+        _unitOfWork = repository;
     }
     public async Task<Car> AddCarsAsync()
     {
@@ -94,6 +97,7 @@ public class MyClass
             new Car {Model = "Corsa", Brand = "Opel"}
         }
         var entities = await repositor.AddRangeAsync(cars);
+        await _unitOfWork.Repository.CompleteAsync();
         return entities;
     }
 }
