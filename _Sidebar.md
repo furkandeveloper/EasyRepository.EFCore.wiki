@@ -17,3 +17,5 @@ Topics:
 	- [Count Operations](Count-Operations)
 	- [Get By Id Operations](Get-By-Id-Operations)
 	- [Get Single Operations](Get-Single-Operations)
+- Specification
+	- [What is Specification Pattern?](What-is-specification-pattern?)
