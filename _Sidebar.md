@@ -19,3 +19,6 @@ Topics:
 	- [Get Single Operations](Get-Single-Operations)
 - Specification
 	- [What is Specification Pattern?](What-is-specification-pattern?)
+- Ardalis.Specification & EasyRepository.EFCore
+	- [Overview](Overview)
+	- [Features](Features)
